@@ -1,0 +1,23 @@
+dataset: 12scenes
+scenes:
+  - apt1/kitchen
+  - apt1/living
+  - apt2/bed
+  - apt2/kitchen
+  - apt2/living
+  - apt2/luke
+  - office1/gates362
+  - office1/gates381
+  - office1/lounge
+  - office1/manolis
+  - office2/5a
+  - office2/5b
+paths:
+  images: datasets/12scenes/{scene}
+  sfm: datasets/12scenes/12scenes_reference_models/{scene}/sfm_gt
+  test_list: datasets/12scenes/12scenes_reference_models/{scene}/sfm_gt/list_test.txt
+  output: outputs/12scenes/{scene}
+thresholds: [[1, 1], [2, 2], [5, 5]]   # cm, degree
+
+refinement:
+  iterations: 1

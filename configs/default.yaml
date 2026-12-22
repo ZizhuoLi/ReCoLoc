@@ -1,0 +1,55 @@
+# Settings shared by all datasets. A dataset file overrides any of them.
+seed: 2025
+
+reconstruction:                    # RGB 3DGS (Table 10 of the paper)
+  iterations: 30000
+  longest_edge: 640
+  sh_degree: 3
+  white_background: true
+  lambda_dssim: 0.2
+  position_lr_init: 1.6e-4
+  position_lr_final: 1.6e-6
+  feature_lr: 2.5e-3
+  opacity_lr: 5.0e-2
+  scaling_lr: 5.0e-3
+  rotation_lr: 1.0e-3
+  densify_from: 500
+  densify_until: 15000
+  densify_interval: 100
+  densify_grad_threshold: 2.0e-4
+  percent_dense: 0.01
+  min_opacity: 0.005
+  opacity_reset_interval: 3000
+
+mapping:
+  num_keypoints: 2048              # M, keypoints per mapping image
+  min_contribution: 0.05           # tau, rendering contribution of an observation
+  radius: 3.0                      # rho, extent of a region in its local frame
+  ridge: 1.0e-3                    # lambda, coordinate regression
+  num_candidates: 40000            # C
+  num_landmarks: 20000             # N
+  num_neighbors: 32                # k_n, spatial sampling
+  min_observations: 8              # n_obs
+  min_views: 8                     # n_view
+  min_effective_observations: 4.0  # s_min
+  score_sigma: 5.0                 # sigma, reprojection scale in pixels
+  score_prior: 4.0                 # kappa, prior strength in views
+  tiny_dim: 64                     # dimension of the shared subspace
+
+localization:
+  num_keypoints: 2048
+  min_similarity: 0.0              # eta_sim
+  max_reproj_error: 12.0
+  confidence: 0.99999
+  min_iterations: 1000
+  max_iterations: 100000
+
+refinement:                        # render-and-match with EDM, indoor datasets only
+  iterations: 0
+  width: 640
+  height: 480
+  max_reproj_error: 8.0
+  confidence: 0.99999
+  min_iterations: 100
+  max_iterations: 1000
+  min_inliers: 10

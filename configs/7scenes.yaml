@@ -1,0 +1,11 @@
+dataset: 7scenes
+scenes: [chess, fire, heads, office, pumpkin, redkitchen, stairs]
+paths:
+  images: datasets/7scenes/{scene}
+  sfm: datasets/7scenes/7scenes_reference_models/{scene}/sfm_gt
+  test_list: datasets/7scenes/7scenes_reference_models/{scene}/sfm_gt/list_test.txt
+  output: outputs/7scenes/{scene}
+thresholds: [[1, 1], [2, 2], [5, 5]]   # cm, degree
+
+refinement:
+  iterations: 2

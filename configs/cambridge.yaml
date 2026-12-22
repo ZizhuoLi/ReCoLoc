@@ -1,0 +1,14 @@
+dataset: cambridge
+scenes: [GreatCourt, KingsCollege, OldHospital, ShopFacade, StMarysChurch]
+paths:
+  images: datasets/cambridge/{scene}/processed
+  sfm: datasets/cambridge/{scene}/sparse/0
+  test_list: datasets/cambridge/{scene}/dataset_test.txt
+  masks: datasets/cambridge/{scene}/processed/masks.pkl
+  output: outputs/cambridge/{scene}
+thresholds: [[15, 5], [25, 5], [50, 5]]   # cm, degree
+
+reconstruction:
+  position_lr_init: 1.6e-5
+  scaling_lr: 1.0e-3
+  densify_grad_threshold: 4.0e-4
