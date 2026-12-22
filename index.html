@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReCoLoc: Matched, but Where? | ICLR 2027</title>
+<meta name="description" content="ReCoLoc predicts a 3D point inside each matched Gaussian from the query descriptor, for accurate visual localization in 3D Gaussian Splatting maps.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Matched, but Where? Query-Conditioned Point Prediction for 3DGS-based Visual Localization">
+<meta property="og:description" content="ReCoLoc, ICLR 2027. Every Gaussian landmark predicts a 3D point from the query descriptor.">
+<meta property="og:image" content="https://zizhuoli.github.io/ReCoLoc/media/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Gaussian drawn as a glass ellipsoid with viewing rays, its center in orange and predicted points in blue">
+<meta property="og:url" content="https://zizhuoli.github.io/ReCoLoc/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zizhuoli.github.io/ReCoLoc/">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js" defer></script>
+<script src="js/regions.js" defer></script>
+<script src="js/base.js" defer></script>
+<script src="js/sections.js" defer></script>
+<script src="js/region3d.js" defer></script>
+</head>
+<!-- Put the arXiv number here once it is known, e.g. data-arxiv="2612.12345". All "Paper" buttons follow. -->
+<body data-arxiv="">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top">
+    <img src="media/icon.svg" alt="" width="32" height="32">
+    ReCoLoc
+  </a>
+  <nav class="links" aria-label="Sections"><a href="#method">Method</a><a href="#region">Demo</a><a href="#results">Results</a><a href="#film">Localization</a></nav>
+  <a class="pill outline" data-paper>Paper</a>
+  <a class="pill" href="https://github.com/ZizhuoLi/ReCoLoc">Code</a>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <span class="venue">ICLR 2027</span>
+    <h1>Matched, but Where?</h1>
+    <p class="subtitle">Query-Conditioned Point Prediction for 3DGS-based Visual Localization</p>
+    <ul class="authors">
+      <li>Zizhuo Li<sup>1,3,†</sup></li><li>Yifan Lu<sup>1,†</sup></li><li>Jiajun Le<sup>1</sup></li><li>Xingyu Jiang<sup>4</sup></li><li>Linfeng Tang<sup>2,3,*</sup></li><li>Hao Zhang<sup>2</sup></li><li>Jiayi Ma<sup>2,*</sup></li>
+    </ul>
+    <div class="affil">
+      <p><span><sup>1</sup>Electronic Information School, Wuhan University</span><span><sup>2</sup>School of Robotics, Wuhan University</span></p>
+      <p><span><sup>3</sup>Suzhou Institute of Wuhan University</span><span><sup>4</sup>School of Software Engineering, Huazhong University of Science and Technology</span></p>
+      <p><span><sup>†</sup>Equal contribution</span><span><sup>*</sup>Corresponding authors</span></p>
+    </div>
+    <p class="task">ReCoLoc estimates the camera pose of a query image in a 3D Gaussian Splatting map. It predicts a 3D point inside every matched Gaussian.</p>
+
+    <div class="player" data-player>
+      <div class="pair">
+        <figure><video src="media/hero_center.mp4" poster="media/hero_center.jpg" muted playsinline preload="none" aria-label="A Gaussian drawn as a glass ellipsoid. Viewing rays of twelve query images pass through it at different places, and each of them is assigned the same orange center. In the photos the projected center lies next to the keypoint."></video><figcaption>Gaussian center<small>All queries share one 3D point</small></figcaption></figure>
+        <figure><video src="media/hero_recoloc.mp4" poster="media/hero_recoloc.jpg" muted playsinline preload="none" aria-label="The same Gaussian and rays. ReCoLoc predicts a blue point close to each ray. In the photos the projected point lies close to the keypoint."></video><figcaption>ReCoLoc<small>Every query gets its own 3D point</small></figcaption></figure>
+      </div>
+      <div class="under">
+        <p class="key"><span><i class="line" style="--c:#2a3140"></i>viewing ray of a query</span><span><i style="--c:var(--orange)"></i>Gaussian center</span><span><i style="--c:var(--blue)"></i>predicted point</span><span><i class="ring"></i>keypoint</span></p>
+        <button class="icon toggle" type="button" aria-label="Play"><svg class="play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l10.5-6.5z"/></svg><svg class="pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.6v13H4zM10.4 2.5H14v13h-3.6z"/></svg></button>
+      </div>
+      <p class="note">Twelve selected query images of St Mary’s Church retrieve the same Gaussian. The photos show the keypoint and the projection of its 3D point. On Cambridge Landmarks, 22.82% of the points predicted by ReCoLoc project within 5 pixels of the keypoint, compared with 10.09% of the Gaussian centers.</p>
+    </div>
+  </div>
+  <div class="narrow overview">
+    <p>Direct matching methods for 3D Gaussian Splatting (3DGS) typically assign the center of a matched Gaussian to the query keypoint. A Gaussian covers a region of the scene, and its center generally differs from the observed scene point. A correct match can therefore still give an inaccurate 3D coordinate.</p>
+    <p>We propose <b>ReCoLoc</b>, a region-to-coordinate framework that separates region retrieval from point prediction. Every Gaussian landmark carries an identity descriptor for retrieval and a query-conditioned coordinate function, which predicts the 3D position inside the retrieved region from the query descriptor.</p>
+  </div>
+</section>
+
+<section class="band" id="method">
+  <div class="wrap">
+    <div class="head"><h2>How it works</h2><p>Starting from an RGB 3DGS, map construction takes 1.76 to 4.23 minutes on three scenes, one from each dataset. The coordinate functions are fitted in closed form.</p></div>
+    <div class="method" data-player>
+      <div class="clip"><video src="media/method.mp4" poster="media/method.jpg" muted loop playsinline preload="none" aria-label="Animation in four steps on the Old Hospital scene. Observe, fit, select and localize, as described below."></video><button class="icon full" type="button" aria-label="Full screen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v2H4v3H2zM11 2h5v5h-2V4h-3zM2 11h2v3h3v2H2zM14 11h2v5h-5v-2h3z"/></svg></button></div>
+      <div class="stepper">
+        <button class="icon toggle" type="button" aria-label="Play"><svg class="play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l10.5-6.5z"/></svg><svg class="pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.6v13H4zM10.4 2.5H14v13h-3.6z"/></svg></button>
+        <ol>
+          <li><button type="button"><i></i><b>Observe</b><span>Every mapping view that sees a Gaussian provides a descriptor, its rendering contribution and the densest point on the viewing ray.</span></button></li>
+          <li><button type="button"><i></i><b>Fit</b><span>The weighted mean of the descriptors is the identity used for retrieval. Ridge regression gives an affine coordinate function from descriptor to 3D position.</span></button></li>
+          <li><button type="button"><i></i><b>Select</b><span>Held-out mapping views score retrieval and reprojection together. The best candidates of every spatial neighborhood form a map of 20,000 landmarks.</span></button></li>
+          <li><button type="button"><i></i><b>Localize</b><span>A query descriptor retrieves a Gaussian and decodes the 3D point inside it. A robust PnP solver estimates the camera pose.</span></button></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="region">
+  <div class="wrap">
+    <div class="head"><h2>One Gaussian, many query points</h2><p>Different query images observe the same Gaussian at different places. Its center never moves, while ReCoLoc predicts a new point for every query.</p></div>
+    <div class="tabs" role="tablist" aria-label="Gaussian" id="regions"></div>
+    <div class="region" id="region-card">
+      <div class="space" id="region-3d" tabindex="0" role="group" aria-label="3D view of the Gaussian. The arrow keys rotate it."><span class="hint">Drag to rotate</span><p class="fallback">The 3D view needs WebGL.</p></div>
+      <div class="side">
+        <canvas id="region-photo" role="img" aria-label="Photo of the current query with its keypoint, the projected Gaussian center and the projected prediction"></canvas>
+        <p class="where"><span id="region-scene"></span><output id="region-count" for="region-slider"></output></p>
+        <dl><div><dt><i style="--c:var(--orange)"></i>Gaussian center</dt><dd><span id="region-ec"></span><small>px</small></dd></div><div><dt><i style="--c:var(--blue)"></i>ReCoLoc</dt><dd><span id="region-ep"></span><small>px</small></dd></div></dl>
+        <p class="what">Distance to the keypoint in the query image</p>
+        <div class="steer"><button class="icon toggle" type="button" aria-label="Play" id="region-play"><svg class="play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l10.5-6.5z"/></svg><svg class="pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.6v13H4zM10.4 2.5H14v13h-3.6z"/></svg></button><input type="range" min="0" value="0" step="1" id="region-slider" aria-label="Query image"></div>
+      </div>
+    </div>
+    <p class="note mid">Four landmarks chosen as examples, shown with predictions that project within 10 pixels of the keypoint. The ellipsoid marks three standard deviations, and the lines are the viewing rays of the queries.</p>
+  </div>
+</section>
+
+<section class="band" id="photos">
+  <div class="wrap">
+    <div class="head"><h2>Matches on query photos</h2><p>Drag to compare. Each keypoint shown is joined to the projection of the 3D point that it receives from its matched Gaussian.</p></div>
+    <div class="tabs" role="tablist" aria-label="Query image" id="photo-tabs"></div>
+    <div class="stage"><div class="wipe" id="photo-wipe"><img class="below" alt="Keypoints joined to the points predicted by ReCoLoc" loading="lazy"><img class="top" alt="Keypoints joined to the projected Gaussian centers" loading="lazy"><span class="chip l">Gaussian center</span><span class="chip r">ReCoLoc</span><input type="range" min="0" max="100" step="1" value="50" aria-label="Position of the divider between Gaussian centers and ReCoLoc"><span class="divider"></span></div></div>
+    <p class="key"><span><i class="white"></i>keypoint</span><span><i style="--c:var(--blue)"></i>within 5 pixels of the keypoint</span><span><i style="--c:var(--orange)"></i>more than 5 pixels away</span></p>
+    <p class="note mid">Four query images chosen for a clear difference, projected with the reference pose. Shown are evenly spaced keypoints whose viewing ray passes through the matched Gaussian.</p>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="head"><h2>Results</h2><p>Share of query images localized within the strictest threshold (%), averaged over the scenes of each dataset. PR denotes pose refinement.</p></div>
+    <div class="board" id="board"></div>
+    <p class="note mid">Bars show the methods that report this recall. The table below lists all methods.</p>
+    <div class="size" id="size">
+      <div><h3>Nearly the same recall from a smaller map</h3><p>Tiny-ReCoLoc stores descriptors and coordinate functions in one shared 64-dimensional subspace.</p></div>
+      <dl>
+        <div><dt>ReCoLoc</dt><dd><i style="width:100%"></i><b>50.03 MiB</b></dd></div>
+        <div><dt>Tiny-ReCoLoc</dt><dd><i style="width:14.89%"></i><b>7.45 MiB</b></dd></div>
+      </dl>
+    </div>
+    <details class="numbers"><summary>All errors and recalls</summary><div class="tables" id="tables"></div></details>
+  </div>
+</section>
+
+<section class="band" id="film">
+  <div class="wrap">
+    <div class="head"><h2>Localization in 3DGS maps</h2><p>ReCoLoc localizes the query images of a sequence one at a time. The blue path joins the estimated camera positions.</p></div>
+    <div class="film" data-player>
+      <div class="clip"><video src="media/film.mp4" poster="media/film.jpg" muted loop playsinline preload="none" aria-label="Four 3D Gaussian Splatting maps of buildings with the estimated camera path, the query images and the maps rendered at the estimated poses."></video><button class="icon full" type="button" aria-label="Full screen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v2H4v3H2zM11 2h5v5h-2V4h-3zM2 11h2v3h3v2H2zM14 11h2v5h-5v-2h3z"/></svg></button></div>
+      <div class="controls"><button class="icon toggle" type="button" aria-label="Play"><svg class="play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l10.5-6.5z"/></svg><svg class="pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.6v13H4zM10.4 2.5H14v13h-3.6z"/></svg></button></div>
+    </div>
+    <p class="note mid">Poses come directly from matching, without refinement. Small Gaussians are drawn as ellipsoids, and stray ones away from the building are hidden.</p>
+  </div>
+</section>
+
+<section id="pose">
+  <div class="wrap">
+    <div class="head"><h2>Rendering at the estimated pose</h2><p>Drag to compare the query image with the map rendered at the pose estimated by ReCoLoc.</p></div>
+    <div class="tabs" role="tablist" aria-label="Scene" id="pose-tabs"></div>
+    <div class="stage"><div class="wipe" id="pose-wipe"><img class="below" alt="Map rendered at the estimated pose" loading="lazy"><img class="top" alt="Query image" loading="lazy"><span class="chip l">Query image</span><span class="chip r">Rendered map</span><input type="range" min="0" max="100" step="1" value="50" aria-label="Position of the divider between query image and rendered map"><span class="divider"></span></div></div>
+    <p class="pose" id="pose-error" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="citation">
+  <div class="narrow cite">
+    <div><h2>BibTeX</h2><button class="pill outline" type="button" id="copy">Copy</button></div>
+<pre id="bibtex">@inproceedings{li2027recoloc,
+  title={Matched, but Where? Query-Conditioned Point Prediction for 3DGS-based Visual Localization},
+  author={Li, Zizhuo and Lu, Yifan and Le, Jiajun and Jiang, Xingyu and Tang, Linfeng and Zhang, Hao and Ma, Jiayi},
+  booktitle={ICLR},
+  year={2027}
+}</pre>
+  </div>
+</section>
+</main>
+<noscript><p class="note mid">The charts, films and demos on this page need JavaScript.</p></noscript>
+
+<footer><div class="wrap">
+  <p>Images from <a href="https://www.microsoft.com/en-us/research/project/rgb-d-dataset-7-scenes/">7-Scenes</a>, <a href="https://graphics.stanford.edu/projects/reloc/">12-Scenes</a> and <a href="https://www.repository.cam.ac.uk/handle/1810/251342">Cambridge Landmarks</a>.<br>Page layout inspired by <a href="https://rover-xingyu.github.io/LoopViM/">LoopViM</a>.</p>
+  <a class="pill outline" href="#top">Back to top</a>
+</div></footer>
+</body>
+</html>
