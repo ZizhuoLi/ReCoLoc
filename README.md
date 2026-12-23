@@ -2,13 +2,14 @@
 
 ![ReCoLoc](https://img.shields.io/badge/ReCoLoc-Official%20Implementation-blue)
 ![ICLR 2027](https://img.shields.io/badge/ICLR-2027-orange)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.37525-b31b1b)](https://arxiv.org/abs/2612.37525)
 [![Project Page](https://img.shields.io/badge/Project-Page-087F73)](https://zizhuoli.github.io/ReCoLoc/)
 
 Zizhuo Li†, Yifan Lu†, Jiajun Le, Xingyu Jiang, Linfeng Tang\*, Hao Zhang, Jiayi Ma\*
 
 † Equal contribution. \* Corresponding authors.
 
-Welcome to the **ReCoLoc** repository! This is the official implementation of our ICLR 2027 paper "Matched, but Where? Query-Conditioned Point Prediction for 3DGS-based Visual Localization". Visit the [project page](https://zizhuoli.github.io/ReCoLoc/) for the interactive 3D demo, localization videos, and benchmark results. The arXiv link will be added soon.
+This is the official **ReCoLoc** implementation of our ICLR 2027 paper [Matched, but Where? Query-Conditioned Point Prediction for 3DGS-based Visual Localization](https://arxiv.org/abs/2612.37525). Visit the [project page](https://zizhuoli.github.io/ReCoLoc/) for the interactive 3D demo, localization videos, and benchmark results.
 
 Direct 2D-3D matching against a 3D Gaussian Splatting (3DGS) scene usually returns the center of the matched Gaussian. A Gaussian covers a region, so even a correct match gives an inaccurate 3D point. ReCoLoc treats each Gaussian as a retrievable region and equips it with a coordinate function that predicts the 3D point from the query descriptor.
 
@@ -132,7 +133,8 @@ If you find this code useful for your research, please use the following BibTeX 
   title={Matched, but Where? Query-Conditioned Point Prediction for 3DGS-based Visual Localization},
   author={Li, Zizhuo and Lu, Yifan and Le, Jiajun and Jiang, Xingyu and Tang, Linfeng and Zhang, Hao and Ma, Jiayi},
   booktitle={ICLR},
-  year={2027}
+  year={2027},
+  url={https://arxiv.org/abs/2612.37525}
 }
 ```
 
